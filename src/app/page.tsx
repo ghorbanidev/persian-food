@@ -4,7 +4,7 @@ import BGHero from "../../public/images/hero-bg.jpg";
 export default function Home() {
   return (
     <div>
-      <div className="relative min-h-[75vh]">
+      <div className="relative min-h-screen-3/4">
         <Image
           src={BGHero}
           className="object-cover z-0"

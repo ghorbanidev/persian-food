@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Vazirmatn } from "next/font/google";
 import "./globals.css";
+import { Header } from "./_components/header";
 
 const Vazir = Vazirmatn({
   variable: "--font-vazir",
@@ -23,6 +24,7 @@ export default function RootLayout({
       <body
         className={`${Vazir.className} antialiased`}
       >
+        <Header />
         {children}
       </body>
     </html>
