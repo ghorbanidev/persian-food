@@ -1,4 +1,25 @@
 @import "tailwindcss";
 
-/* Dark Mode */
+/* Variants */
 @custom-variant dark (&:where(.dark, .dark *));
+
+/* Utilities */
+@utility container {
+    @apply lg:px-40 m-auto;
+}
+
+/* Theme */
+@theme {
+    /* spacing */
+    --spacing-screen-3/4: 75vh;
+
+    /* colors */
+    --color-current: currentColor;
+    --color-transparent: transparent;
+    --color-white: #ffffff;
+    --color-black: #000000;
+    --color-primary: #FFBE33;
+    --color-primary-hover: #E69C00;
+    --color-secondary: #4A5565;
+    --color-secondary-hover: #2D3748;
+}
