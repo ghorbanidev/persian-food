@@ -1,11 +1,12 @@
 @import "tailwindcss";
+@import "../tailwind/components.css";
 
 /* Variants */
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* Utilities */
 @utility container {
-    @apply lg:px-40 m-auto;
+    @apply px-16 lg:px-40 m-auto;
 }
 
 /* Theme */

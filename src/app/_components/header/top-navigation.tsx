@@ -1,6 +1,6 @@
 "use client"
 
-import { NavigationMenuItem } from "@/types/navigation-menu-item";
+import { NavigationMenuItem } from "@/types/navigation-menu-item.types";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
