@@ -1,0 +1,233 @@
+.btn {
+
+    @apply no-underline gap-2 h-12 px-7 border inline-flex cursor-pointer select-none items-center justify-center border-transparent text-center transition duration-100 ease-in-out rounded-lg;
+
+    &:active:hover,
+    &:active:focus {
+        transform: scale(0.97);
+    }
+
+    /* default btn */
+    & {
+        @apply border border-transparent bg-transparent text-white outline-black;
+
+        @media (hover: hover) {
+            &:hover {
+                @apply bg-black/10;
+            }
+        }
+    }
+
+    /* brand colors */
+    &.btn-primary {
+        @apply border-primary bg-primary text-white outline-primary;
+
+        @media (hover: hover) {
+            &:hover {
+                @apply border-primary-hover bg-primary-hover;
+            }
+        }
+    }
+
+    &.btn-secondary {
+        @apply border-secondary bg-secondary text-white outline-secondary;
+
+        @media (hover: hover) {
+            &:hover {
+                @apply border-secondary-hover bg-secondary-hover;
+            }
+        }
+    }
+
+    &.btn-info {
+        @apply border-info bg-info text-white outline-info;
+
+        @media (hover: hover) {
+            &:hover {
+                @apply border-info-hover bg-info-hover;
+            }
+        }
+    }
+
+    &.btn-success {
+        @apply border-success bg-success text-white outline-success;
+
+        @media (hover: hover) {
+            &:hover {
+                @apply border-success-hover bg-success-hover;
+            }
+        }
+    }
+
+    &.btn-warning {
+        @apply border-warning bg-warning text-black outline-warning;
+
+        @media (hover: hover) {
+            &:hover {
+                @apply border-warning-hover bg-warning-hover;
+            }
+        }
+    }
+
+    &.btn-error {
+        @apply border-error bg-error text-white outline-error;
+
+        @media (hover: hover) {
+            &:hover {
+                @apply border-error-hover bg-error-hover;
+            }
+        }
+    }
+
+    /* btn variants */
+
+    &.btn-link {
+        @apply !border-transparent !bg-transparent text-primary !outline-none h-auto px-1;
+
+        @media (hover: hover) {
+            &:hover {
+                @apply underline;
+            }
+        }
+    }
+
+    /* outline variant */
+    &.btn-outline {
+        @apply border-current bg-transparent text-black;
+
+        @media (hover: hover) {
+            &:hover {
+                @apply border-black bg-black text-white;
+            }
+        }
+
+        &.btn-primary {
+            @apply text-primary;
+
+            @media (hover: hover) {
+                &:hover {
+                    @apply border-primary-hover bg-primary-hover text-white;
+                }
+            }
+        }
+
+        &.btn-secondary {
+            @apply text-white border-secondary;
+
+            @media (hover: hover) {
+                &:hover {
+                    @apply border-secondary-hover bg-secondary-hover text-white;
+                }
+            }
+        }
+
+        &.btn-info {
+            @apply text-info;
+
+            @media (hover: hover) {
+                &:hover {
+                    @apply border-info-hover bg-info-hover text-white;
+                }
+            }
+        }
+
+        &.btn-success {
+            @apply text-success;
+
+            @media (hover: hover) {
+                &:hover {
+                    @apply border-success-hover bg-success-hover text-white;
+                }
+            }
+        }
+
+        &.btn-warning {
+            @apply text-warning;
+
+            @media (hover: hover) {
+                &:hover {
+                    @apply border-warning-hover bg-warning-hover text-black;
+                }
+            }
+        }
+
+        &.btn-error {
+            @apply text-error;
+
+            @media (hover: hover) {
+                &:hover {
+                    @apply border-error-hover bg-error-hover text-white;
+                }
+            }
+        }
+    }
+
+    /* disabled */
+    &[disabled],
+    &:disabled {
+        @apply pointer-events-none border-transparent bg-black/10 text-black/30;
+    }
+
+    @media (hover: hover) {
+
+        &[disabled]:hover,
+        &:disabled:hover {
+            @apply border-transparent bg-black/10 text-black/30;
+        }
+    }
+
+    /* size and shape */
+    &.btn-xs {
+        @apply h-6 px-2;
+        font-size: 0.75rem;
+    }
+
+    &.btn-sm {
+        @apply h-8 px-3;
+        font-size: 0.875rem;
+    }
+
+    &.btn-md {
+        @apply h-12 px-4;
+        font-size: 0.875rem;
+    }
+
+    &.btn-lg {
+        @apply h-16 px-6;
+        font-size: 1.125rem;
+    }
+
+    &.btn-wide {
+        @apply w-64 flex-nowrap;
+    }
+
+    &.btn-block {
+        @apply w-full;
+    }
+
+    &.btn-rounded {
+        @apply rounded-lg;
+    }
+
+    &.btn-rounded-full {
+        @apply rounded-full;
+    }
+
+    &.btn-square {
+        &:where(.btn-xs) {
+            @apply size-6 p-0;
+        }
+
+        &:where(.btn-sm) {
+            @apply size-8 p-0;
+        }
+
+        &:where(.btn-md) {
+            @apply size-12 p-0;
+        }
+
+        &:where(.btn-lg) {
+            @apply size-16 p-0;
+        }
+    }
+}
