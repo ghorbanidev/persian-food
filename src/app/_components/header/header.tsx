@@ -17,7 +17,7 @@ export const Header: React.FC = () => {
             <nav className="flex items-center justify-between lg:gap-80">
                 <Link
                     href="/"
-                    className="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 to-yellow-600"
+                    className="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-gradient-first to-gradient-second"
                 >
                     Persian Food
                 </Link>
