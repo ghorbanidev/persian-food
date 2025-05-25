@@ -17,10 +17,29 @@
     /* colors */
     --color-current: currentColor;
     --color-transparent: transparent;
-    --color-white: #ffffff;
+    --color-white: #F9F9F9;
     --color-black: #000000;
+
     --color-primary: #FFBE33;
     --color-primary-hover: #E69C00;
+    --color-primary-hover: color-mix(in srgb, var(--color-primary) 90%, black 10%);
+
     --color-secondary: #4A5565;
-    --color-secondary-hover: #2D3748;
+    --color-secondary-hover: color-mix(in srgb, var(--color-secondary) 90%, black 10%);
+
+    --color-info: #3B82F6;
+    --color-info-hover: color-mix(in srgb, var(--color-info) 90%, black 10%);
+
+    --color-success: #10B981;
+    --color-success-hover: color-mix(in srgb, var(--color-success) 90%, black 10%);
+
+    --color-warning: #F59E0B;
+    --color-warning-hover: color-mix(in srgb, var(--color-warning) 90%, black 10%);
+
+    --color-error: #EF4444;
+    --color-error-hover: color-mix(in srgb, var(--color-error) 90%, black 10%);
+
+    --color-gradient-first: oklch(90.5% 0.182 98.111);
+    --color-gradient-second: oklch(68.1% 0.162 75.834);
+
 }
