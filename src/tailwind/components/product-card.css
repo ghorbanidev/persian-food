@@ -1,0 +1,43 @@
+.product-card {
+    @apply flex flex-col bg-secondary rounded-xl overflow-hidden shadow-md max-w-sm h-full;
+}
+
+.product-image-container {
+    @apply relative w-full h-72;
+}
+
+.product-image {
+    @apply object-cover w-full h-full rounded-bl-5xl transition-transform duration-200;
+}
+
+.product-content {
+    @apply flex flex-col justify-between flex-grow p-6 bg-secondary;
+}
+
+.product-title {
+    @apply text-white font-semibold text-lg;
+}
+
+.product-title-link {
+    @apply hover:text-white no-underline line-clamp-1;
+}
+
+.product-description {
+    @apply text-gray-300 text-base my-2 flex-grow line-clamp-3;
+}
+
+.product-footer {
+    @apply flex items-center justify-between mt-2.5;
+}
+
+.product-price {
+    @apply text-white font-medium text-base;
+}
+
+.add-to-cart {
+    @apply size-12 cursor-pointer bg-primary rounded-full flex items-center justify-center border border-primary hover:scale-105 transition;
+}
+
+.add-to-cart-icon {
+    @apply text-white;
+}

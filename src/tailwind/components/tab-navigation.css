@@ -1,0 +1,19 @@
+.tab-section {
+    @apply w-full;
+}
+
+.tab-list-wrapper {
+    @apply flex gap-2 justify-center overflow-x-auto my-11;
+}
+
+.tab-list {
+    @apply flex gap-2;
+}
+
+.tab-item {
+    @apply whitespace-nowrap cursor-pointer px-4 py-2 text-sm font-medium transition-colors rounded-full;
+}
+
+.tab-panel-grid {
+    @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch;
+}
