@@ -24,7 +24,7 @@
     --color-primary-hover: #E69C00;
     --color-primary-hover: color-mix(in srgb, var(--color-primary) 90%, black 10%);
 
-    --color-secondary: #4A5565;
+    --color-secondary: #222831;
     --color-secondary-hover: color-mix(in srgb, var(--color-secondary) 90%, black 10%);
 
     --color-info: #3B82F6;
@@ -42,4 +42,6 @@
     --color-gradient-first: oklch(90.5% 0.182 98.111);
     --color-gradient-second: oklch(68.1% 0.162 75.834);
 
+    /* radius */
+    --radius-5xl: 45px;
 }
