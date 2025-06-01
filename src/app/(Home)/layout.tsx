@@ -22,7 +22,7 @@ export default function RootLayout({
   return (
     <html lang="fa" dir="rtl">
       <body
-        className={`${Vazir.className} antialiased`}
+        className={`${Vazir.className} antialiased bg-white dark:bg-black`}
       >
         <Header />
         {children}
