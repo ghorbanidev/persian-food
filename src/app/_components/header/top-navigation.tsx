@@ -10,13 +10,13 @@ export const TopNavigation: React.FC = () => {
         { title: "صفحه اصلی", href: "/" },
         { title: "منو", href: "/menu" },
         { title: " درباره ما", href: "/about" },
-        { title: " تماس با ما", href: "/contat" },
+        { title: " تماس با ما", href: "/contact" },
     ];
 
     const pathname = usePathname();
 
     return (
-        <ul className={"text-center flex flex-col lg:flex-row gap-8 p-4"}>
+        <ul className={"text-center flex flex-col lg:flex-row gap-8 p-4 max-h-96 md:max-h-52 overflow-y-auto"}>
             {menuItems.map((item) => {
                 const isActive = pathname === item.href;
                 return (
