@@ -1,10 +1,12 @@
 import Image from "next/image";
 import BGHero from "../../../public/images/hero-bg.jpg";
+import AboutImg from "../../../public/images/about-img.png";
 import { SwiperSlider } from "../_components/slider";
 import { CardInfoList } from "./_components/card-info";
 import TabNavigation from "../_components/tab-navigation/tab-navigation";
 import { API_URL } from "@/configs/global";
 import { ProductsData, ProductsResponse } from "@/types/products-data.interface";
+import { Button } from "../_components/button";
 
 async function getProductTabs(): Promise<ProductsData> {
   const res = await fetch(`${API_URL}/products/products-tabs`, {
@@ -39,6 +41,7 @@ export default async function Home() {
         />
         <SwiperSlider />
       </div>
+
       {/* Home Info Section */}
       <section className="py-16">
         <div className="container">
@@ -47,11 +50,43 @@ export default async function Home() {
           </div>
         </div>
       </section>
+
       {/* Product Section */}
       <section>
-        <div className="container">
+        <div className="container flex flex-col items-center justify-center py-16">
           <h2 className="text-center font-bold text-4xl">منو محصولات</h2>
           <TabNavigation tabList={ProductsTabData.tabList} tabPanel={ProductsTabData.tabPanel} />
+          <Button variant="primary" shape="circle" className="mt-10">مشاهده بیشتر</Button>
+        </div>
+      </section>
+
+      {/* About Section */}
+      <section className="relative overflow-hidden py-16 bg-secondary">
+        <div className="pointer-events-none absolute left-1/2 -top-48 aspect-square w-10/12 -translate-x-1/2 rounded-full opacity-10 blur-3xl transition-transform duration-200 bg-info"></div>
+        <div className="container mx-auto px-4 relative z-10">
+          <div className="container flex flex-col sm:flex-row items-center">
+            <div className="w-full md:w-1/2 mb-8 md:mb-0 flex justify-center relative z-20">
+              <Image
+                src={AboutImg}
+                alt="About Image"
+                width={445}
+                height={500}
+              />
+            </div>
+
+            <div className="w-full md:w-1/2">
+              <div className="text-right">
+                <h2 className="text-1xl text-white font-bold mb-4">لورم ایپسوم متن</h2>
+                <p className="text-white leading-loose mb-6">
+                  لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان گرافیک است.
+                  چاپگرها و متون بلکه روزنامه و مجله در ستون و سطرآنچنان که لازم است و برای شرایط فعلی تکنولوژی مورد نیاز
+                  و کاربردهای متنوع با هدف بهبود ابزارهای کاربردی می‌باشد. کتاب‌های زیادی در شصت و سه درصد گذشته، حال و آینده
+                  شناخت فراوان جامعه و متخصصان را می‌طلبد تا با نرم‌افزارها شناخت.
+                </p>
+                <Button variant="primary" shape="circle">مشاهده بیشتر</Button>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
     </div>
