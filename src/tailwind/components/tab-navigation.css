@@ -3,7 +3,7 @@
 }
 
 .tab-list-wrapper {
-    @apply flex gap-2 justify-center overflow-x-auto my-11;
+    @apply flex gap-2 justify-between sm:justify-center overflow-x-auto my-11;
 }
 
 .tab-list {
