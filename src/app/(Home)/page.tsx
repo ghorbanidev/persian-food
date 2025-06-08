@@ -7,6 +7,7 @@ import TabNavigation from "../_components/tab-navigation/tab-navigation";
 import { API_URL } from "@/configs/global";
 import { ProductsData, ProductsResponse } from "@/types/products-data.interface";
 import { Button } from "../_components/button";
+import MapWrapper from './../_components/map/map-wrapper';
 
 async function getProductTabs(): Promise<ProductsData> {
   const res = await fetch(`${API_URL}/products/products-tabs`, {
