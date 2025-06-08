@@ -76,7 +76,7 @@ export default async function Home() {
 
             <div className="w-full md:w-1/2">
               <div className="text-right">
-                <h2 className="text-1xl text-white font-bold mb-4">لورم ایپسوم متن</h2>
+                <h2 className="text-1xl lg:text-4xl text-white font-bold mb-4">لورم ایپسوم متن</h2>
                 <p className="text-white leading-loose mb-6">
                   لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان گرافیک است.
                   چاپگرها و متون بلکه روزنامه و مجله در ستون و سطرآنچنان که لازم است و برای شرایط فعلی تکنولوژی مورد نیاز
