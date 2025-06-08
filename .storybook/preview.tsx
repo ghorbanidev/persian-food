@@ -40,7 +40,7 @@ const preview: Preview = {
       return (
         <div
           dir={dir}
-          className = {`min-h-screen transition-colors ${theme === 'dark' ? 'dark bg-black text-white' : 'bg-gray-400 text-black'}`}
+          className = {`min-h-screen transition-colors ${theme === 'dark' ? 'dark bg-black text-white' : 'bg-white text-black'}`}
         >
           <Story />
         </div>
