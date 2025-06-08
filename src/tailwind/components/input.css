@@ -1,0 +1,95 @@
+.input-base {
+    @apply w-full bg-transparent focus:outline-none transition;
+}
+
+.input-size-xs {
+    @apply text-xs pt-5 pb-1 px-2;
+}
+
+.input-size-sm {
+    @apply text-sm pt-5 pb-1 px-2;
+}
+
+.input-size-md {
+    @apply text-base pt-5 pb-1 px-3;
+}
+
+.input-size-lg {
+    @apply text-lg pt-6 pb-1 px-4;
+}
+
+.input-variant-flat {
+    @apply border-b border-primary focus:border-primary;
+}
+
+.input-variant-bordered {
+    @apply border border-primary rounded-md focus:border-primary;
+}
+
+.input-variant-underlined {
+    @apply border-0 border-b-2 border-primary focus:border-primary;
+}
+
+.input-variant-faded {
+    @apply bg-neutral border border-transparent rounded-md focus:border-primary;
+}
+
+.input-error {
+    @apply border-error focus:border-error text-error placeholder-error;
+}
+
+.input-disabled {
+    @apply bg-neutral-dark cursor-not-allowed opacity-70;
+}
+
+.input-label {
+    @apply absolute text-black transition-all pointer-events-none;
+}
+
+.input-label-ltr {
+    @apply top-0 left-3;
+}
+
+.input-label-rtl {
+    @apply top-0 right-3;
+}
+
+.input-label-error {
+    @apply text-error;
+}
+
+.input-label-disabled {
+    @apply opacity-50;
+}
+
+.input-label-size-xs {
+    @apply peer-placeholder-shown:top-4 peer-focus:-top-1
+}
+
+.input-label-size-sm {
+    @apply peer-placeholder-shown:top-5 peer-focus:-top-1
+}
+
+.input-label-size-md {
+    @apply peer-placeholder-shown:top-5 peer-focus:-top-0.5
+}
+
+.input-label-size-lg {
+    @apply peer-placeholder-shown:top-6 peer-focus:-top-0.5
+}
+
+.input-label-variant-faded {
+    @apply peer-placeholder-shown:top-6 peer-focus:top-0.5
+}
+
+.input-label-variant-bordered {
+    @apply bg-white peer-disabled:bg-inherit -mt-2;
+}
+
+.input-container {
+    @apply relative w-full;
+}
+
+.input-helper {
+    @apply mt-1 min-h-5;
+}
