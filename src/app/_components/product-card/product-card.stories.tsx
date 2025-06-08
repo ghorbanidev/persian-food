@@ -20,7 +20,7 @@ export default meta;
 
 type Story = StoryObj<typeof ProductCard>;
 
-export const Tabs: Story = {
+export const Card: Story = {
   render: () => (
     <ProductCard
       product={{

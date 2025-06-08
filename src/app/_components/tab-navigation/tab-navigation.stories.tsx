@@ -5,7 +5,7 @@ import TabNavigation from "./tab-navigation";
 const meta: Meta<typeof TabNavigation> = {
   title: 'Components/TabNavigation',
   component: TabNavigation,
-  // tags: ['autodocs'],
+  tags: ['autodocs'],
   decorators: [
     (Story) => (
       <div className="size-full items-center justify-center flex gap-4 p-4 container mx-auto">
@@ -23,7 +23,6 @@ type Story = StoryObj<typeof TabNavigation>;
 export const Tabs: Story = {
   render: () => (
     <div className="container">
-
       <TabNavigation
         tabList={[
           "پیتزا",

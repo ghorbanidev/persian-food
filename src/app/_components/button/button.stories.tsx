@@ -7,7 +7,7 @@ const meta: Meta<typeof Button> = {
     tags: ['autodocs'],
     decorators: [
         (Story) => (
-            <div className="size-full items-center justify-center flex gap-4 p-4 container mx-auto">
+            <div className="size-full bg-neutral-600 h-screen items-center justify-center flex gap-4 p-4 container mx-auto">
                 {Story()}
             </div>
         ),
