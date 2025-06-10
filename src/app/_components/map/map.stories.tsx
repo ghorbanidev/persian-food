@@ -16,7 +16,7 @@ export const Default: Story = {
   args: {
     lat: 35.700105,
     lng: 51.400394,
-    title: "webprog",
+    title: "Persian Food",
     zoom: 14,
   },
 };
