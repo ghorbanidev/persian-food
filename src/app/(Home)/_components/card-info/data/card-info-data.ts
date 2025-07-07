@@ -1,4 +1,4 @@
-import { IconClock, IconMap, IconPhone } from "../../../../_components/icons/icons";
+import { IconClock, IconMap, IconPhone } from "../../../../_components/ui/icons/icons";
 import { cardInfoDataType } from "../card-info.types";
 
 export const cardInfoData: cardInfoDataType = [

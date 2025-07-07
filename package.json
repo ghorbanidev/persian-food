@@ -11,6 +11,7 @@
     "build-storybook": "storybook build"
   },
   "dependencies": {
+    "@hookform/resolvers": "^5.1.1",
     "classnames": "^2.5.1",
     "gulp": "^5.0.0",
     "gulp-rename": "^2.0.0",
@@ -21,7 +22,9 @@
     "next": "15.3.1",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "swiper": "^11.2.6"
+    "react-hook-form": "^7.58.1",
+    "swiper": "^11.2.6",
+    "zod": "^3.25.67"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",
