@@ -1,12 +1,14 @@
 import Image from "next/image";
 import BGHero from "../../../public/images/hero-bg.jpg";
 import AboutImg from "../../../public/images/about-img.png";
-import { SwiperSlider } from "../_components/slider";
+import { SwiperSlider } from "../_components/features/slider";
 import { CardInfoList } from "./_components/card-info";
-import TabNavigation from "../_components/tab-navigation/tab-navigation";
+import TabNavigation from "../_components/features/tab-navigation/tab-navigation";
 import { API_URL } from "@/configs/global";
 import { ProductsData, ProductsResponse } from "@/types/products-data.interface";
-import { Button } from "../_components/button";
+import { Button } from "../_components/ui/button";
+import MapWrapper from '../_components/features/map/map-wrapper';
+import { ContactForm } from '../_components/forms/contact-form/contact-form';
 
 async function getProductTabs(): Promise<ProductsData> {
   const res = await fetch(`${API_URL}/products/products-tabs`, {
@@ -89,6 +91,17 @@ export default async function Home() {
           </div>
         </div>
       </section>
+
+      {/* Contact Section */}
+      <div className="container my-20">
+        <h2 className="text-center font-bold text-4xl mb-10">فرم تماس با ما</h2>
+        <div className="flex flex-col lg:flex-row gap-10">
+          <ContactForm />
+          <div className="flex-1 shadow-xl rounded-lg overflow-hidden">
+            <MapWrapper lat={35.700105} lng={51.400394} title="Persian Food" />
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
