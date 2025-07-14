@@ -14,10 +14,11 @@ export const contactSchema = z.object({
 
     subject: z
         .string()
+        .min(1, "موضوع الزامی‌ست")
         .min(5, "موضوع باید حداقل 5 حرف داشته باشد")
         .max(100, "موضوع نباید بیش از ۱۰۰ حرف باشد"),
 
-    message: z
+    text: z
         .string()
         .min(1, "پیام الزامی‌ست")
         .min(10, "پیام باید حداقل ۱۰ حرف داشته باشد")

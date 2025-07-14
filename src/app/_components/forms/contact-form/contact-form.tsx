@@ -8,7 +8,7 @@ import { contactSchema } from "./types/contact-form.schema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { FormTextarea } from "../../form-elements";
 import { useActionState, useEffect, useTransition } from "react";
-import { contactAction } from "@/actions/contact";
+import { contactAction } from "@/actions/contact-form/contact";
 
 export const ContactForm = () => {
 
@@ -20,15 +20,16 @@ export const ContactForm = () => {
         resolver: zodResolver(contactSchema)
     })
 
+
     useEffect(() => {
         if (formState) {
-            if (formState?.status === "success") {
+            if (formState?.isSuccess === true) {
                 reset(); // Reset the form on success
                 // Handle success, e.g., show a success message
-                console.log("Message sent successfully:", formState.message);
+                console.log("Message sent successfully:", formState.response);
             } else {
                 // Handle error, e.g., show an error message
-                console.error("Error sending message:", formState.message);
+                console.log("Error sending message:", formState?.error?.errors || "Unknown error occurred");
             }
         }
     }, [formState, reset]);
@@ -38,13 +39,11 @@ export const ContactForm = () => {
         formData.append("name", data.name);
         formData.append("email", data.email);
         formData.append("subject", data.subject);
-        formData.append("message", data.message);
+        formData.append("text", data.text);
 
         startTransition(() => {
             action(formData);
         });
-
-
     }
 
     return (
@@ -87,7 +86,7 @@ export const ContactForm = () => {
 
             <FormTextarea<ContactFormValues>
                 register={register}
-                name="message"
+                name="text"
                 errors={errors}
                 minLength={10}
                 maxLength={1000}
@@ -104,5 +103,7 @@ export const ContactForm = () => {
                 </Button>
             </div>
         </form>
-    );
+    )
+    
+    
 }
