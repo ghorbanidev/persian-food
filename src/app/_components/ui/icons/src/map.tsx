@@ -1,4 +1,4 @@
-import BaseIcon from "@/app/_components/ui/icons/base-icon";
+	import BaseIcon from "@/app/_components/ui/icons/base-icon";
 import { SvgIcon } from "@/app/_components/ui/icons/icon.types";
 
 export default function SvgIcon(props:SvgIcon) {

@@ -6,7 +6,8 @@ import { SvgIcon } from "./icon.types";
 
 export const BaseIcon: FC<SvgIcon> = ({
   color = "currentColor",
-  width= 24,
+  fill = "none",
+  width = 24,
   height = 24,
   children,
   viewBox = '0 0 24 24',
@@ -19,7 +20,7 @@ export const BaseIcon: FC<SvgIcon> = ({
       width={width}
       height={height}
       viewBox={viewBox}
-      fill="none"
+      fill={fill}
       strokeWidth={strokeWidth}
       strokeLinecap="round"
       strokeLinejoin="round"
