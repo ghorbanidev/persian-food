@@ -42,6 +42,12 @@
     --color-error: #EF4444;
     --color-error-hover: color-mix(in srgb, var(--color-error) 90%, black 10%);
 
+    --color-brand-facebook: #3b82f6;
+    --color-brand-twitter: #38bdf8;
+    --color-brand-linkedin: #2563eb;
+    --color-brand-instagram: #ec4899;
+    --color-brand-pinterest: #ef4444;
+
     --color-gradient-first: oklch(90.5% 0.182 98.111);
     --color-gradient-second: oklch(68.1% 0.162 75.834);
 
