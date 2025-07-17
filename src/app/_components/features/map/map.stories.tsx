@@ -6,6 +6,13 @@ const meta: Meta<typeof MapWrapper> = {
   component: MapWrapper,
   title: "Components/Map",
   tags: ["autodocs"],
+  decorators: [
+    (Story) => (
+      <div className="size-full h-screen">
+        {Story()}
+      </div>
+    ),
+  ]
 };
 
 export default meta;
