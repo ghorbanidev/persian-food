@@ -6,7 +6,7 @@ const gulp = require("gulp"),
     wrap = require("gulp-wrap"),
     fs = require("fs");
 const svg_files_folder = "./icons-svg",
-    dest_folder = "../src/app/_components/icons/",
+    dest_folder = "../src/app/_components/ui/icons/",
     jsx_template = "./icon-template.txt";
 
 let icons_component_list = [];
@@ -69,17 +69,17 @@ gulp.task("icons_component_main", function (cb) {
     return fs.writeFile(
         dest_folder + "/icons.ts",
         "/* GENERATED FILE */\n\n" +
-            icons_component_list
-                .map((item) => {
-                    let module_name = (
-                        item.charAt(0).toUpperCase() + item.substr(1)
-                    ).replace(/-([a-z])/g, function (g) {
-                        return g[1].toUpperCase();
-                    });
+        icons_component_list
+            .map((item) => {
+                let module_name = (
+                    item.charAt(0).toUpperCase() + item.substr(1)
+                ).replace(/-([a-z])/g, function (g) {
+                    return g[1].toUpperCase();
+                });
 
-                    return `export { default as Icon${module_name} } from './src/${item}';`;
-                })
-                .join("\n"),
+                return `export { default as Icon${module_name} } from './src/${item}';`;
+            })
+            .join("\n"),
         cb
     );
 });
