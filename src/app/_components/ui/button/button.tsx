@@ -3,6 +3,7 @@
 import classNames from "classnames"
 import { Size } from "../../types/size.type"
 import { ButtonProps, ButtonShape } from "./button.types"
+import { Loading } from "../loading"
 
 const sizeClasses: Record<Size, string> = {
     tiny: "btn-xs",
@@ -48,7 +49,7 @@ export const Button: React.FC<ButtonProps> = ({
     )
     return (
         <button type={type} disabled={isDisabled} className={classes} {...rest}>
-            {/* {isLoading && <Loading type={loadingType} />} */}
+            {isLoading && <Loading type={loadingType} />}
             {isLoading ? loadingText : children}
         </button>
     )

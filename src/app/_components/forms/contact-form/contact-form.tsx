@@ -98,7 +98,7 @@ export const ContactForm = () => {
             />
 
             <div className="text-left">
-                <Button type="submit" isLoading={isPending} loadingText="در حال ارسال پیام" isDisabled={isPending} variant="primary" shape="circle">
+                <Button type="submit" isLoading={isPending} loadingText="در حال ارسال پیام" loadingType="spinner" isDisabled={isPending} variant="primary" shape="circle">
                     ارسال پیام
                 </Button>
             </div>
