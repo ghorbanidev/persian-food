@@ -7,7 +7,7 @@ import TabNavigation from "../_components/features/tab-navigation/tab-navigation
 import { API_URL } from "@/configs/global";
 import { ProductsData, ProductsResponse } from "@/types/products-data.interface";
 import { Button } from "../_components/ui/button";
-import MapWrapper from '../_components/features/map/map-wrapper';
+import MapWrapper from '../_components/ui/map/map-wrapper';
 import { ContactForm } from '../_components/forms/contact-form/contact-form';
 
 async function getProductTabs(): Promise<ProductsData> {
