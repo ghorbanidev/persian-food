@@ -22,7 +22,7 @@ type Story = StoryObj<typeof TabNavigation>;
 
 export const Tabs: Story = {
   render: () => (
-    <div className="container">
+    <div>
       <TabNavigation
         tabList={[
           "پیتزا",
