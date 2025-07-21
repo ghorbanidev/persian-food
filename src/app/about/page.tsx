@@ -1,6 +1,6 @@
 import { Timeline } from "../_components/ui/timeline";
 import { timelineEvents } from "@/data/about/timelineEvents";
-import { ProfileCardList } from "../_components/ui/CardProfile";
+import { ProfileCardList } from "../_components/features/CardProfile";
 import { teamMembers } from "@/data/about/profileCardData";
 
 
