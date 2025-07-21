@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { Vazirmatn } from "next/font/google";
-import "../globals.css";
-import { Header } from "../_components/layout/header";
-import { Footer } from "../_components/layout/footer";
+import "./globals.css";
+import { Header } from "./_components/layout/header";
+import { Footer } from "./_components/layout/footer";
 
 const Vazir = Vazirmatn({
   variable: "--font-vazir",
