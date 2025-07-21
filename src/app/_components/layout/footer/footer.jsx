@@ -10,15 +10,15 @@ export const Footer = () => {
                         <div className="space-y-3 text-sm">
                             <a href="#" className="flex justify-center items-center gap-2 hover:text-primary transition">
                                 <IconMap />
-                                <span>آدرس</span>
+                                <span>تهران، خیابان ولیعصر، کوچه گل‌رضا، پلاک ۲۳</span>
                             </a>
                             <a href="#" className="flex justify-center items-center gap-2 hover:text-primary transition">
                                 <IconPhone />
-                                <p dir="ltr" className="m-0">0910 000 0000</p>
+                                <p dir="ltr" className="m-0">۰۲۱-۱۲۳۴۵۶۷۸</p>
                             </a>
                             <a href="#" className="flex justify-center items-center gap-2 hover:text-primary transition">
                                 <IconEnvelope />
-                                <span>demo@gmail.com</span>
+                                <span>info@PersianFood.com</span>
                             </a>
                         </div>
                     </div>
