@@ -31,7 +31,7 @@
 
     --color-neutral: #e5e5e5;
     --color-neutral-dark: #737373;
-    --color-info-hover: color-mix(in srgb, var(--color-neutral) 90%, black 10%);
+    --color-neutral-hover: color-mix(in srgb, var(--color-neutral) 90%, black 10%);
 
     --color-success: #10B981;
     --color-success-hover: color-mix(in srgb, var(--color-success) 90%, black 10%);
