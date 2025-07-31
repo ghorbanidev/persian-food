@@ -97,7 +97,7 @@ export default async function Home() {
         <h2 className="text-center font-bold text-4xl mb-10">فرم تماس با ما</h2>
         <div className="flex flex-col lg:flex-row gap-10">
           <ContactForm />
-          <div className="flex-1 shadow-xl rounded-lg overflow-hidden">
+          <div className="flex-1 shadow-xl min-h-half-screen rounded-lg overflow-hidden relative">
             <MapWrapper lat={35.700105} lng={51.400394} title="Persian Food" />
           </div>
         </div>
