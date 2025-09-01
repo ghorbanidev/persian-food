@@ -1,15 +1,14 @@
-// import { Problem } from "@/types/http-errors.interface";
-import { ApiResponse, OperationResult } from "@/types/operation-result";
+import {
+    //  ApiResponse,
+    OperationResult
+} from "@/types/operation-result";
 import { handleError } from "@/utils/formatApiError";
-import { AxiosError } from "axios";
-
-import { AxiosResponse } from "axios";
-
-
+// import { AxiosError } from "axios";
+import { Problem } from '@/types/http-errors.interface';
 
 
 export async function serverActionWrapper<T>(
-    action: () => Promise<AxiosResponse<ApiResponse<T>>>
+    action: () => Promise<T>
 ): Promise<OperationResult<T>> {
 
     try {
@@ -19,15 +18,15 @@ export async function serverActionWrapper<T>(
         if (apiData.status === "success") {
             return { isSuccess: true, response: apiData.data };
         }
-} catch (error: unknown) {
-        const axiosError = error as AxiosError<ApiResponse<T>>;
+    } catch (error: unknown) {
+        const err = error as Problem;
 
-        if (axiosError) {
+        if (err) {
             return {
                 isSuccess: false,
                 error: {
-                    status: axiosError.status!,
-                    errors: handleError(axiosError?.message || "خطا در ارسال پیام. لطفا دوباره تلاش کنید."),
+                    status: err.status!,
+                    errors: handleError(err?.message || "خطا در ارسال پیام. لطفا دوباره تلاش کنید."),
                 },
             };
         }
