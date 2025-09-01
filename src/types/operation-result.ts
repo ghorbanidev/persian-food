@@ -9,6 +9,10 @@ export type OperationResult<T> = {
 
 export type ApiResponse<T> = {
     status: Status;
-    data: T | null;
-    message: Record<string, string> | string | null;
+    data: T;
+    message: Record<string, string | string[]> | string | null;
+};
+
+export type LogoutData = {
+    data: string[];
 };
