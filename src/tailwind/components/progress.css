@@ -1,0 +1,66 @@
+.progress {
+    @apply relative w-full appearance-none overflow-hidden h-2 rounded-lg bg-neutral-dark;
+
+   &::-moz-progress-bar {
+      @apply bg-primary;
+    }
+    &.progress-primary::-moz-progress-bar {
+      @apply bg-primary;
+    }
+    &.progress-secondary::-moz-progress-bar {
+      @apply bg-secondary;
+    }
+    &.progress-info::-moz-progress-bar {
+      @apply bg-info;
+    }
+    &.progress-success::-moz-progress-bar {
+      @apply bg-success;
+    }
+    &.progress-warning::-moz-progress-bar {
+      @apply bg-warning;
+    }
+    &.progress-error::-moz-progress-bar {
+      @apply bg-error;
+    }
+  
+    &::-webkit-progress-bar {
+      @apply bg-transparent rounded-lg;
+    }
+    &::-webkit-progress-value {
+      @apply bg-neutral rounded-lg;
+    }
+    &.progress-primary::-webkit-progress-value {
+      @apply bg-primary;
+    }
+    &.progress-secondary::-webkit-progress-value {
+      @apply bg-secondary;
+    }
+    &.progress-info::-webkit-progress-value {
+      @apply bg-info;
+    }
+    &.progress-success::-webkit-progress-value {
+      @apply bg-success;
+    }
+    &.progress-warning::-webkit-progress-value {
+      @apply bg-warning;
+    }
+    &.progress-error::-webkit-progress-value {
+      @apply bg-error;
+    }
+  
+    &.progress-xs {
+      @apply h-1;
+    }
+  
+    &.progress-sm {
+      @apply h-2;
+    }
+  
+    &.progress-md {
+      @apply h-3;
+    }
+  
+    &.progress-lg {
+      @apply h-4;
+    }
+  }
