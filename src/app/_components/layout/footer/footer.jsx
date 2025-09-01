@@ -1,6 +1,16 @@
+"use client"
+
+import { usePathname } from "next/navigation";
 import { IconEnvelope, IconFacebook, IconInstagram, IconLinkedin, IconMap, IconPhone, IconPinterest, IconTwitter } from "../../ui/icons/icons";
 
 export const Footer = () => {
+
+    const pathName = usePathname()
+
+    if (pathName === "/signin" || pathName === "/verify") {
+        return null;
+    }
+
     return (
         <footer className="bg-secondary text-white pt-12 pb-6">
             <div className="container mx-auto px-4">
@@ -22,7 +32,6 @@ export const Footer = () => {
                             </a>
                         </div>
                     </div>
-
 
                     <div className="md:w-1/3 text-center">
                         <h2 className="text-3xl font-bold text-white block mb-6">

@@ -3,6 +3,9 @@ import { Vazirmatn } from "next/font/google";
 import "./globals.css";
 import { Header } from "./_components/layout/header";
 import { Footer } from "./_components/layout/footer";
+import NextTopLoader from "nextjs-toploader";
+import AuthProvider from "@/providers/auth-provider";
+import { Notifications } from "./_components/ui/notification/notifications";
 
 const Vazir = Vazirmatn({
   variable: "--font-vazir",
@@ -21,13 +24,22 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fa" dir="rtl">
+    <html lang="fa" dir="rtl" className="selection:bg-primary selection:text-white">
       <body
         className={`${Vazir.className} antialiased bg-white dark:bg-black`}
       >
-        <Header />
-        {children}
-        <Footer />
+        <NextTopLoader
+          showSpinner={false}
+          color="var(--color-primary)"
+        />
+        <Notifications />
+        <AuthProvider>
+          <Header />
+          <main>
+            {children}
+          </main>
+          <Footer />
+        </AuthProvider>
       </body>
     </html>
   );
