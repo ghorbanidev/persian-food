@@ -17,7 +17,7 @@ export const authConfig = {
                 return Response.redirect(new URL('/', nextUrl));
             }
 
-            const protectedRoutes = ['/profile', '/card', '/dashboard'];
+            const protectedRoutes = ['/profile', '/cart', '/dashboard'];
             const isProtectedRoute = protectedRoutes.some(route =>
                 nextUrl.pathname.startsWith(route)
             );
