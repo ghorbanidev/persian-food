@@ -64,15 +64,18 @@ export const {
 
                     const userInfo = userFromApi.data.data
 
+                    if (!userInfo?.user || !userInfo.token) {
+                        throw new AuthroizeError("Invalid credentials or missing token");
+                    }
 
                     // Auth.js expects the user object to be returned
                     return {
-                        id: String(userInfo.user.id),
-                        name: userInfo.user.name,
-                        email: userInfo.user.email,
-                        cellphone: userInfo.user.cellphone,
-                        created_at: userInfo.user.created_at,
-                        accessToken: userInfo.token,
+                        id: String(userInfo?.user.id),
+                        name: userInfo?.user.name,
+                        email: userInfo?.user.email,
+                        cellphone: userInfo?.user.cellphone,
+                        created_at: userInfo?.user.created_at,
+                        accessToken: userInfo?.token,
                     };
                 } catch (error: unknown) {
                     //FIXME : should be Problem type casting
