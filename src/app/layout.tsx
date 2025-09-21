@@ -6,6 +6,7 @@ import { Footer } from "./_components/layout/footer";
 import NextTopLoader from "nextjs-toploader";
 import AuthProvider from "@/providers/auth-provider";
 import { Notifications } from "./_components/ui/notification/notifications";
+import QueryProvider from "@/providers/react-query-provider";
 
 const Vazir = Vazirmatn({
   variable: "--font-vazir",
@@ -34,11 +35,13 @@ export default function RootLayout({
         />
         <Notifications />
         <AuthProvider>
-          <Header />
-          <main>
-            {children}
-          </main>
-          <Footer />
+          <QueryProvider>
+            <Header />
+            <main>
+              {children}
+            </main>
+            <Footer />
+          </QueryProvider>
         </AuthProvider>
       </body>
     </html>
