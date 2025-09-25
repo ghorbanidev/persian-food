@@ -30,5 +30,5 @@ export default function Map({ lat, lng, title, zoom = 14 }: MapProps) {
     };
   }, [lat, lng, zoom, title]);
 
-  return <div id="map" style={{ minHeight: '100%', width: "100%", position: "absolute" }} />;
+  return <div id="map" style={{ minHeight: '100%', width: "100%", position: "absolute" , zIndex:"1" }} />;
 }
