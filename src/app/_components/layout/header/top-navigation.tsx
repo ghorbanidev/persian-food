@@ -23,7 +23,7 @@ export const TopNavigation: React.FC = () => {
                     <li key={`navigation-${item.href}`}>
                         <Link
                             href={item.href}
-                            className={`${isActive ? "text-primary" : "text-white"} hover:text-primary-hover transition-colors duration-300`}
+                            className={`${isActive ? "text-primary" : "text-accent"}  hover:text-primary-hover transition duration-300`}
                         >
                             {item.title}
                         </Link>
