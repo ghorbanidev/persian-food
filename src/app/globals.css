@@ -27,6 +27,8 @@
     --color-secondary: #222831;
     --color-secondary-hover: color-mix(in srgb, var(--color-secondary) 90%, black 10%);
 
+    --color-accent: #FAC48D;
+
     --color-info: #3B82F6;
     --color-info-hover: color-mix(in srgb, var(--color-info) 90%, black 10%);
 
