@@ -13,8 +13,8 @@ export const Header: React.FC = () => {
     const closeMenu = (): void => setMenuOpen(false);
 
     return (
-        <header className="absolute top-0 left-0 right-0 z-50 py-4 mb-20 px-4 lg:container">
-            <nav className="flex items-center justify-between lg:gap-80">
+        <header className="fixed top-0 left-0 right-0 z-50 py-4 mb-20 px-4 lg:container">
+            <nav className="flex items-center justify-between lg:gap-80 bg-white/10 backdrop-blur-md py-4 px-6 rounded-full shadow-lg">
                 <Link
                     href="/"
                     className="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-gradient-first to-gradient-second"
