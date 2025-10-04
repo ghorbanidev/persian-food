@@ -14,5 +14,6 @@ export { default as IconLogOut } from './src/log-out';
 export { default as IconMap } from './src/map';
 export { default as IconPhone } from './src/phone';
 export { default as IconPinterest } from './src/pinterest';
+export { default as IconSearch } from './src/search';
 export { default as IconShoppingCart } from './src/shopping-cart';
 export { default as IconTwitter } from './src/twitter';
