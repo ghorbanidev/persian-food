@@ -18,7 +18,7 @@ export async function signInAction(
 
     return serverActionWrapper(
         async () =>
-            await createData<SignIn, Record<"login_token", string>>("/auth/login", { cellphone })
+            await createData<SignIn, { data: ApiResponse<Record<"login_token", string>> }>("/auth/login", { cellphone })
     );
 }
 
@@ -28,7 +28,7 @@ export async function resendCode(
 ) {
     return serverActionWrapper(
         async () =>
-            await createData<ResendAuthCode, Record<"login_token", string>>("/auth/resend-otp", { login_token })
+            await createData<ResendAuthCode, { data: ApiResponse<Record<"login_token", string>> }>("/auth/resend-otp", { login_token })
     );
 }
 
@@ -64,7 +64,7 @@ export async function verify(
 
 
 //FIXME : this function should be refactor
-export async function logout(prevState: OperationResult<void> | undefined) {
+export async function logout() {
 
     try {
         const session = await auth();

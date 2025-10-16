@@ -77,7 +77,7 @@ async function payment(prevState: OperationResult<{ "url": string }> | null, for
     });
 
     return serverActionWrapper(
-        async () => await createData<PaymentState, { "url": string }>("payment/send", { cart: JSON.parse(cart as string), coupon, address_id }, headers)
+        async () => await createData<PaymentState, { data: ApiResponse<{ "url": string }> }>("payment/send", { cart: JSON.parse(cart as string), coupon, address_id }, headers)
     );
 
 }
@@ -93,7 +93,7 @@ async function getAddresses() {
     });
 
     return serverActionWrapper(
-        async () => await readData<Address[]>("user/addresses", headers)
+        async () => await readData<{ data: ApiResponse<Address[]> }>("user/addresses", headers)
     );
 }
 
@@ -102,7 +102,7 @@ async function getAddresses() {
 async function paymentVerify(trackId: string, status: string) {
 
     return serverActionWrapper(
-        async () => await createData<{ token: string, status: string }, { status: false; error: string } | { status: true; transID: string | null }>("payment/verify", { token: trackId, status })
+        async () => await createData<{ token: string, status: string },{ data: ApiResponse<{ status: false; error: string } | { status: true; transID: string | null }> } >("payment/verify", { token: trackId, status })
     );
 
 }
