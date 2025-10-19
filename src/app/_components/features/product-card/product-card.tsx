@@ -1,9 +1,12 @@
+"use client"
+
 import Image from "next/image";
+import Link from "next/link";
 import { IconShoppingCart } from "../../ui/icons/icons";
 import { ProductCardProps } from "./types/product-card-props.type";
 import { useCartStore } from "@/stores/cart.store";
 import { useNotificationStore } from "@/stores/notification.store";
-import Link from "next/link";
+import { ProductType } from "@/types/product.interface";
 
 export const ProductCard = ({ product }: ProductCardProps) => {
 
@@ -13,8 +16,7 @@ export const ProductCard = ({ product }: ProductCardProps) => {
 
   const { addToCart } = useCartStore()
 
-  // FIXME :Parameter 'product' of  addProductToCart(product) implicitly has an 'any' type
-  function addProductToCart(product) {
+  function addProductToCart(product: ProductType) {
     showNotification({
       message: "محصول با موفقیت به سبد خرید اضافه شد",
       type: "success",
@@ -36,7 +38,7 @@ export const ProductCard = ({ product }: ProductCardProps) => {
 
       <div className="product-content">
         <h5 className="product-title">
-          <Link href={`products/${product.id}`} className="product-title-link">
+          <Link href={`/products/${product.slug}`} className="product-title-link">
             {product.name}
           </Link>
         </h5>
