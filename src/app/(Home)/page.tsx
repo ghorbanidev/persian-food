@@ -12,7 +12,7 @@ import { ContactForm } from '../_components/forms/contact-form/contact-form';
 
 async function getProductTabs(): Promise<ProductsData> {
   const res = await fetch(`${API_URL}/products/products-tabs`, {
-    cache: "no-store",
+    next: { revalidate: 60 * 60 * 1 }, // 1 hour
     headers: {
       "content-type": "application/json",
       "accept": "application/json"
@@ -57,7 +57,7 @@ export default async function Home() {
       <section>
         <div className="container flex flex-col items-center justify-center py-16">
           <h2 className="text-center font-bold text-4xl">منو محصولات</h2>
-          <TabNavigation tabList={ProductsTabData.tabList} tabPanel={ProductsTabData.tabPanel} />
+          <TabNavigation tabList={ProductsTabData?.tabList} tabPanel={ProductsTabData?.tabPanel} />
           <Button variant="primary" shape="circle" className="mt-10">مشاهده بیشتر</Button>
         </div>
       </section>
