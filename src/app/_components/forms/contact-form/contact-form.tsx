@@ -9,6 +9,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { FormTextarea } from "../../form-elements";
 import { useActionState, useEffect, useTransition } from "react";
 import { contactAction } from "@/actions/contact-form/contact";
+import { useNotificationStore } from "@/stores/notification.store";
 
 export const ContactForm = () => {
 
@@ -20,19 +21,28 @@ export const ContactForm = () => {
         resolver: zodResolver(contactSchema)
     })
 
+    const showNotification = useNotificationStore(
+        (state) => state.showNotification
+    );
 
     useEffect(() => {
         if (formState) {
             if (formState?.isSuccess === true) {
                 reset(); // Reset the form on success
                 // Handle success, e.g., show a success message
-                console.log("Message sent successfully:", formState.response);
+                showNotification({
+                    message: "پیام با موفقیت ارسال شد",
+                    type: "success",
+                });
             } else {
                 // Handle error, e.g., show an error message
-                console.log("Error sending message:", formState?.error?.errors || "Unknown error occurred");
+                showNotification({
+                    message: "خطا در ارسال پیام",
+                    type: "error",
+                });
             }
         }
-    }, [formState, reset]);
+    }, [formState, reset, showNotification]);
 
     const onSubmit = (data: ContactFormValues) => {
         const formData = new FormData();
@@ -104,6 +114,5 @@ export const ContactForm = () => {
             </div>
         </form>
     )
-    
-    
+
 }
