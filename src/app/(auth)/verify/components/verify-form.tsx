@@ -1,3 +1,5 @@
+"use client"
+
 import { Button } from '@/app/_components/ui/button';
 import FormInput from './../../../_components/form-elements/input-form/form-input';
 import { useActionState, useEffect, useRef, useState, useTransition } from 'react';
@@ -37,20 +39,17 @@ export const VerifyForm = () => {
     const [verifyState, verifyAction] = useActionState(verify, undefined);
     const [resendCodeState, resendCodeAction] = useActionState(resendCode, undefined);
 
-
     const [isPending, startTransition] = useTransition();
     const timerRef = useRef<TimerRef>(null);
 
-
     const router = useRouter();
-
 
     const showNotification = useNotificationStore(
         (state) => state.showNotification
     );
 
-    useEffect(() => {
 
+    useEffect(() => {
         const token = JSON.parse(sessionStorage.getItem("login_token")!);
 
         if (token) {
@@ -59,14 +58,33 @@ export const VerifyForm = () => {
             router.push("/signin");
         }
 
-        if (verifyState && !verifyState.isSuccess && verifyState?.error) {
-            showNotification({
-                message: verifyState.error.message.otp[0]!,
-                type: "error",
-            });
-        } else if (verifyState && verifyState.isSuccess) {
-            const fetchSession = async () => await getSession()
-            fetchSession()
+        if (verifyState && !verifyState.isSuccess && verifyState.error) {
+            const { error } = verifyState;
+
+            if (error.errors && typeof error.errors === "object" && !Array.isArray(error.errors)) {
+                const otpMessage = error.errors["otp"]?.[0];
+
+                if (otpMessage) {
+                    showNotification({
+                        message: otpMessage,
+                        type: "error",
+                    });
+                }
+            } else if (typeof error.errors === "string") {
+                showNotification({
+                    message: error.errors,
+                    type: "error",
+                });
+            } else if (error.detail) {
+                showNotification({
+                    message: error.detail,
+                    type: "error",
+                });
+            }
+        }
+        else if (verifyState && verifyState.isSuccess) {
+            const fetchSession = async () => await getSession();
+            fetchSession();
 
             sessionStorage.removeItem("login_token");
             router.push("/");
@@ -76,12 +94,9 @@ export const VerifyForm = () => {
                 type: "success",
             });
         }
-    }, [
-        verifyState,
-        showNotification,
-        router,
-        login_token,
-    ]);
+    }, [verifyState, showNotification, router, login_token]);
+
+
 
     useEffect(() => {
         if (resendCodeState?.response?.login_token) {
