@@ -49,13 +49,11 @@ export async function verify(
         } satisfies OperationResult<void>
 
     } catch (error) {
-        // FIXME : this return should be satisfies to OperationResult<void>
         if (error instanceof AuthroizeError) {
             return {
                 isSuccess: false,
                 error: error.problem
-                // } satisfies OperationResult<void>
-            }
+                } satisfies OperationResult<void>
         }
         throw new Error
     }
