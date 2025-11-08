@@ -1,17 +1,19 @@
 import NextAuth, { CredentialsSignin } from "next-auth";
 import { authConfig } from "./auth.config";
 import CredentialsProvider from "next-auth/providers/credentials";
-import { JWT } from "next-auth/jwt";
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+import type { JWT } from "next-auth/jwt";
 import { VerifyUserModel } from "./app/(auth)/verify/types/verify.types";
 import { createData } from "./core/http-service/http-service";
 import { API_URL } from "./configs/global";
 import { ApiResponse } from "./types/operation-result";
 import { User as UserInfo, UserSession, UserToken } from "./types/user.interface";
 import { AxiosResponse } from "axios";
+import { Problem } from "./types/http-errors.interface";
+import mapApiErrorToProblem from "./core/http-service/map-to-problem";
 
 
 declare module "next-auth" {
-    // eslint-disable-next-line @typescript-eslint/no-empty-object-type
     interface User {
         accessToken: string;
     }
@@ -27,12 +29,9 @@ declare module "next-auth/jwt" {
     }
 }
 
-//FIXME : should be Problem type for problem and err
 export class AuthroizeError extends CredentialsSignin {
-    // problem: Problem;
-    problem
-    // constructor(err: Problem) {
-    constructor(err) {
+    problem: Problem;
+    constructor(err: Problem) {
         super();
         this.problem = err;
     }
@@ -65,7 +64,10 @@ export const {
                     const userInfo = userFromApi.data.data
 
                     if (!userInfo?.user || !userInfo.token) {
-                        throw new AuthroizeError("Invalid credentials or missing token");
+                        throw new AuthroizeError({
+                            status: 422,
+                            errors: "Invalid Credentials Or Missing Token",
+                        } as Problem);
                     }
 
                     // Auth.js expects the user object to be returned
@@ -78,10 +80,8 @@ export const {
                         accessToken: userInfo?.token,
                     };
                 } catch (error: unknown) {
-                    //FIXME : should be Problem type casting
-                    throw new AuthroizeError(error);
-                    // throw new AuthroizeError(error as Problem);
-                    // throw new AuthroizeError(mapApiErrorToProblem(error.response?.data ?? error));
+                    const err = error as Omit<ApiResponse<void>, "status"> & { status: number; };
+                    throw new AuthroizeError(mapApiErrorToProblem(err));
                 }
             }
         })
