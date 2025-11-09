@@ -9,7 +9,6 @@ import { serverActionWrapper } from "../server-action-wrapper";
 import { PaymentState } from "@/app/(order)/cart/_components/_types/payment.type";
 
 
-// FIXME: Remove this return type. Refactor logic to avoid returning here. and  The server action `checkCoupon` should return using the Server Action Wrapper for consistency.
 
 async function checkCoupon(prevState: ApiResponse<{ code: string, percentage: number }> | null, formData: FormData): Promise<ApiResponse<{ code: string; percentage: number }> | null> {
 
@@ -24,7 +23,6 @@ async function checkCoupon(prevState: ApiResponse<{ code: string, percentage: nu
 
         const session = await auth();
 
-        //FIXME : this header config should be refactor
         const headers = new AxiosHeaders({
             Authorization: `Bearer ${session?.user?.accessToken}`,
         });
@@ -33,33 +31,37 @@ async function checkCoupon(prevState: ApiResponse<{ code: string, percentage: nu
 
         const data = response.data
 
-
         if (data.status === "success") {
             return {
                 status: data.status,
                 message: "کد تخفیف شما با موفقیت اعمال شد",
                 data: {
-                    // FIXME : should be fixed this percentage can be null
                     percentage: data.data?.percentage ?? 0,
                     code
                 }
             }
         }
-    } catch (error: any) {
-        if (error.message && typeof error.message !== "string") {
+    } catch (error: unknown) {
+        const apiError = error as Partial<ApiResponse<void>>;
+
+        if (
+            typeof apiError === "object" &&
+            apiError !== null &&
+            typeof apiError.status === "number" &&
+            apiError.message &&
+            typeof apiError.message === "object" &&
+            Array.isArray(apiError.message.error)
+        ) {
             return {
                 status: "error",
-                message: error.message.error[0]
-            };
-        } else {
-            return {
-                status: "error",
-                message: "خطای نامشخصی رخ داده"
+                message: apiError.message.error[0],
             };
         }
     }
-
-    return null;
+    return {
+        status: "error",
+        message: "خطای نامشخصی رخ داده",
+    };
 }
 
 
@@ -102,7 +104,7 @@ async function getAddresses() {
 async function paymentVerify(trackId: string, status: string) {
 
     return serverActionWrapper(
-        async () => await createData<{ token: string, status: string },{ data: ApiResponse<{ status: false; error: string } | { status: true; transID: string | null }> } >("payment/verify", { token: trackId, status })
+        async () => await createData<{ token: string, status: string }, { data: ApiResponse<{ status: false; error: string } | { status: true; transID: string | null }> }>("payment/verify", { token: trackId, status })
     );
 
 }
