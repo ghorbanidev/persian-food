@@ -18,7 +18,7 @@ export default function Address({ setAddressId }: { setAddressId: SetAddressType
         return <Loading variant="primary" />
     }
 
-    if (isError) {
+    if (isError || data?.isSuccess == false) {
         return (
             <div className="text-error">
                 خطا در دریافت آدرس‌ها: {error instanceof Error ? error.message : "خطای ناشناخته"}
