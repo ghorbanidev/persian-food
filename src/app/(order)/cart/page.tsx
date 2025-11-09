@@ -23,7 +23,7 @@ export default function CartPage() {
     return (
         <>
             <div className="relative min-h-screen flex items-center justify-center bg-secondary overflow-hidden">
-                <div className="my-20 relative z-10 backdrop-blur-2xl bg-white min-h-screen w-full p-10 space-y-6 text-secondary">
+                <div className="my-32 relative z-10 backdrop-blur-2xl bg-white min-h-screen w-full p-10 space-y-6 text-secondary">
 
                     {cart.length !== 0 ? (
                         <section className="py-10 select-none">
@@ -134,11 +134,11 @@ export default function CartPage() {
                                     پاک کردن سبد خرید
                                 </Button>
 
-                                <div className="mt-6 flex items-center justify-between">
+                                <div className="mt-6 flex flex-col md:flex-row gap-5 md:gap-0 items-center justify-between">
                                     <Coupon setCoupon={setCoupon} />
                                     <Address setAddressId={setAddressId} />
                                 </div>
-                                
+
                                 <div className="mt-8 max-w-md mx-auto">
                                     <div className="bg-white rounded-xl shadow-md p-6">
                                         <h5 className="font-bold text-lg mb-4">مجموع سبد خرید</h5>
