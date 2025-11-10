@@ -3,6 +3,8 @@ import { ProductList } from "./_components/product-list";
 import { getProducts } from "@/actions/product";
 import Search from "./_components/search";
 import Sort from "./_components/sort";
+import { Suspense } from 'react';
+import { Loading } from "@/app/_components/ui/loading";
 
 
 const ProductMenuPage = async () => {
@@ -14,16 +16,18 @@ const ProductMenuPage = async () => {
             <div className="my-32 relative z-10 backdrop-blur-2xl bg-white min-h-screen w-full p-10 space-y-6 text-secondary">
                 <div className="md:container">
                     <div className="grid grid-cols-1 md:grid-cols-5 gap-6 w-full">
-                        <div className="md:col-span-1">
-                            <Search />
-                            {/* <hr /> */}
-                            <CategoriesList />
-                            <hr className="text-primary" />
-                            <Sort />
-                        </div>
+                        <Suspense fallback={<Loading />}>
+                            <div className="md:col-span-1">
+                                <Search />
+                                {/* <hr /> */}
+                                <CategoriesList />
+                                <hr className="text-primary" />
+                                <Sort />
+                            </div>
+                            {/* Products List */}
+                            <ProductList products={data} />
+                        </Suspense>
 
-                        {/* Products List */}
-                        <ProductList products={data} />
                     </div>
                 </div>
             </div>
