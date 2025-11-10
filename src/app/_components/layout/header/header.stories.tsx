@@ -2,18 +2,26 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { useState, useEffect } from 'react';
 import { Header } from './header';
+import { SessionProvider } from "next-auth/react";
 
 const meta: Meta<typeof Header> = {
   title: 'Components/Header',
   component: Header,
-  tags: ['autodocs'],
+  // tags: ['autodocs'],
   decorators: [
     (Story) => (
-      <div className="size-full bg-neutral-600 h-screen items-center justify-center flex gap-4 p-4 container mx-auto">
-        {Story()}
-      </div>
+      <SessionProvider session={null}>
+        <div className="size-full bg-neutral-600 h-screen items-center justify-center flex gap-4 p-4 container mx-auto">
+          {Story()}
+        </div>
+      </SessionProvider>
     ),
-  ]
+  ],
+  parameters: {
+    nextjs: {
+      appDirectory: true,
+    },
+  }
 };
 
 export default meta;
