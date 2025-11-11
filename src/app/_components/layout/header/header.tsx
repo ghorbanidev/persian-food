@@ -1,13 +1,21 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { MobileMenu } from './mobile-menu';
 import { DesktopMenu } from './desktop-menu';
 import { IconHumburgerMenu } from "../../ui/icons/icons";
+import { usePathname } from "next/navigation";
 
 export const Header: React.FC = () => {
     const [isMenuOpen, setMenuOpen] = useState<boolean>(false);
+
+    const pathname = usePathname();
+
+    useEffect(() => {
+        setMenuOpen(false);
+    }, [pathname]);
+
 
     const toggleMenu = (): void => setMenuOpen((prev) => !prev);
     const closeMenu = (): void => setMenuOpen(false);
@@ -23,7 +31,7 @@ export const Header: React.FC = () => {
                 </Link>
 
                 {/* Hamburger Menu Button */}
-                <button className="lg:hidden text-white cursor-pointer" onClick={toggleMenu}>
+                <button className="lg:hidden text-accent cursor-pointer" onClick={toggleMenu}>
                     <IconHumburgerMenu className="size-8" />
                 </button>
 
