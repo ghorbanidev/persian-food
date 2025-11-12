@@ -5,10 +5,11 @@ import { SwiperSlider } from "../_components/features/slider";
 import { CardInfoList } from "./_components/card-info";
 import TabNavigation from "../_components/features/tab-navigation/tab-navigation";
 import { API_URL } from "@/configs/global";
-import { ProductsData, ProductsResponse } from "@/types/products-data.interface";
+import { ProductsData } from "@/types/products-data.interface";
 import { Button } from "../_components/ui/button";
 import MapWrapper from '../_components/ui/map/map-wrapper';
 import { ContactForm } from '../_components/forms/contact-form/contact-form';
+import { ApiResponse } from "@/types/operation-result";
 
 async function getProductTabs(): Promise<ProductsData> {
   const res = await fetch(`${API_URL}/products/products-tabs`, {
@@ -20,8 +21,8 @@ async function getProductTabs(): Promise<ProductsData> {
   })
 
   if (res.ok) {
-    const data: ProductsResponse = await res.json()
-    return data.data;
+    const data: ApiResponse<ProductsData> = await res.json()
+    return data.data!;
   } else {
     throw new Error(`مشکل در دریافت اطلاعات کد ${res.status}`)
   }
